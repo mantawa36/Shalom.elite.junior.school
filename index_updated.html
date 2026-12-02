@@ -1,0 +1,3099 @@
+<title>Shalom Elite Junior School</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap"
+/>
+<style>
+/* Layout: alternating espresso and cream bands. An editorial hero pairs the tagline with a Headmaster feature card; every band keeps its content in .wrap, which carries the safe-area side gutters. */
+:root {
+  --espresso-900: #1a0e0a;
+  --espresso-800: #2c1810;
+  --espresso-700: #3e2723;
+  --gold: #eab308;
+  --gold-bright: #facc15;
+  --amber: #d97706;
+  --amber-ink: #92400e;
+  --cream: #fdfbf7;
+  --white: #ffffff;
+  --sand: #f5ede0;
+  --ink: #2c1810;
+  --muted: #6b5a52;
+  --on-dark: #fdfbf7;
+  --on-dark-muted: rgba(253, 251, 247, 0.74);
+  --line: rgba(44, 24, 16, 0.12);
+  --line-dark: rgba(253, 251, 247, 0.16);
+  --shadow-sm: 0 1px 2px rgba(44, 24, 16, 0.06), 0 4px 14px rgba(44, 24, 16, 0.06);
+  --shadow-md: 0 2px 4px rgba(44, 24, 16, 0.06), 0 14px 34px rgba(44, 24, 16, 0.12);
+  --focus: #b45309;
+  --wa: #1faf5a;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 16px/1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 60;
+  background: var(--espresso-900);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.12;
+  margin: 0;
+  text-wrap: balance;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.dark :focus-visible,
+.topbar :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--gold-bright);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.band {
+  padding-block: clamp(56px, 9vw, 104px);
+  scroll-margin-top: calc(72px + env(safe-area-inset-top, 0px));
+}
+
+.band.dark {
+  background: var(--espresso-800);
+  color: var(--on-dark);
+}
+
+.band.white {
+  background: var(--white);
+}
+
+.band.sand {
+  background: var(--sand);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* top bar */
+.topbar {
+  background: var(--espresso-900);
+  color: var(--on-dark-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.topbar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 22px;
+  padding-block: 9px;
+}
+
+.topbar .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  min-width: 0;
+}
+
+.topbar a {
+  text-decoration: none;
+}
+
+.topbar a:hover {
+  color: var(--gold-bright);
+}
+
+.pill-hot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: var(--espresso-900);
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.pill-hot i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--espresso-900);
+  display: inline-block;
+}
+
+@media (max-width: 640px) {
+  .topbar .hours {
+    display: none;
+  }
+}
+
+/* header */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 50;
+  background: rgba(253, 251, 247, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition:
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+
+.site-header.scrolled {
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 72px;
+  transition: min-height 0.25s;
+}
+
+.site-header.scrolled .nav {
+  min-height: 60px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.crest {
+  display: block;
+  flex: none;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.brand .crest {
+  width: 44px;
+  height: 44px;
+}
+
+.brand b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  line-height: 1.05;
+  font-weight: 800;
+  color: var(--espresso-800);
+}
+
+.brand span {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+.links {
+  display: none;
+  gap: 2px;
+}
+
+.links a {
+  padding: 10px 13px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--espresso-700);
+}
+
+.links a:hover {
+  background: var(--sand);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.menu-btn span,
+.menu-btn span::before,
+.menu-btn span::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--espresso-800);
+  border-radius: 2px;
+  position: relative;
+  transition:
+    transform 0.25s,
+    background 0.25s;
+}
+
+.menu-btn span::before,
+.menu-btn span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.menu-btn span::before {
+  top: -6px;
+}
+
+.menu-btn span::after {
+  top: 6px;
+}
+
+.menu-btn[aria-expanded="true"] span {
+  background: transparent;
+}
+
+.menu-btn[aria-expanded="true"] span::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-btn[aria-expanded="true"] span::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.drawer {
+  border-top: 1px solid var(--line);
+  background: var(--cream);
+}
+
+.drawer .wrap {
+  display: flex;
+  flex-direction: column;
+  padding-block: 10px 18px;
+}
+
+.drawer a {
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+}
+
+@media (min-width: 980px) {
+  .links {
+    display: flex;
+  }
+  .menu-btn {
+    display: none;
+  }
+  .drawer {
+    display: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-actions .btn {
+    padding: 0 1rem;
+    font-size: 0.9rem;
+  }
+  .brand span {
+    display: none;
+  }
+}
+
+/* buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    background 0.18s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold) 60%, var(--amber));
+  color: var(--espresso-900);
+  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.28);
+}
+
+.btn-gold:hover {
+  box-shadow: 0 10px 24px rgba(217, 119, 6, 0.38);
+}
+
+.btn-ghost {
+  border-color: rgba(253, 251, 247, 0.38);
+  color: var(--on-dark);
+}
+
+.btn-ghost:hover {
+  background: rgba(253, 251, 247, 0.1);
+}
+
+.btn-dark {
+  background: var(--espresso-800);
+  color: var(--cream);
+}
+
+.btn-dark:hover {
+  background: var(--espresso-700);
+}
+
+.btn-wa {
+  background: var(--wa);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(31, 175, 90, 0.3);
+}
+
+.btn-lg {
+  min-height: 56px;
+  padding: 0 1.8rem;
+  font-size: 1.02rem;
+}
+
+/* type helpers */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+}
+
+.dark .eyebrow,
+.hero .eyebrow {
+  color: var(--gold-bright);
+}
+
+.sec-head {
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+  margin-bottom: clamp(28px, 5vw, 48px);
+}
+
+.sec-head h2 {
+  font-size: clamp(1.9rem, 4.6vw, 3rem);
+}
+
+.sec-head p {
+  color: var(--muted);
+  font-size: 1.06rem;
+}
+
+.dark .sec-head p {
+  color: var(--on-dark-muted);
+}
+
+/* hero */
+.hero {
+  background:
+    radial-gradient(60% 70% at 88% 8%, rgba(234, 179, 8, 0.22), transparent 62%),
+    radial-gradient(50% 60% at 0% 100%, rgba(217, 119, 6, 0.2), transparent 62%),
+    var(--espresso-800);
+  color: var(--on-dark);
+  padding-block: clamp(44px, 8vw, 96px) clamp(64px, 9vw, 110px);
+  position: relative;
+  overflow-x: clip;
+}
+
+.hero-grid {
+  display: grid;
+  gap: clamp(32px, 5vw, 56px);
+  align-items: center;
+}
+
+.hero-copy {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 8.2vw, 4.9rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--gold-bright);
+  display: block;
+}
+
+.hero .lede {
+  font-size: clamp(1.02rem, 2.2vw, 1.2rem);
+  color: var(--on-dark-muted);
+  max-width: 56ch;
+}
+
+.hero .lede b {
+  color: var(--on-dark);
+  font-weight: 600;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.facts li {
+  border: 1px solid var(--line-dark);
+  background: rgba(253, 251, 247, 0.06);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.motto {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gold-bright);
+  font-size: 1.05rem;
+}
+
+.zig {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background:
+    linear-gradient(135deg, var(--gold) 25%, transparent 25%) -7px 0/14px 14px,
+    linear-gradient(225deg, var(--gold) 25%, transparent 25%) -7px 0/14px 14px;
+  opacity: 0.9;
+}
+
+.feature {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 26px;
+  padding: clamp(20px, 3.4vw, 32px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.feature-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.feature-top .crest {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+}
+
+.feature-top small {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--amber-ink);
+}
+
+.feature-top h3 {
+  font-size: 1.5rem;
+  margin-top: 3px;
+}
+
+.ticks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px 18px;
+  font-size: 0.93rem;
+}
+
+.ticks li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.ticks li::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: var(--gold)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.5 2.5L13 6.4' fill='none' stroke='%231A0E0A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center/18px no-repeat;
+}
+
+@media (min-width: 640px) {
+  .ticks {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+  .ticks {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1180px) {
+  .ticks {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* uniqueness */
+.trio {
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 860px) {
+  .trio {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  border-radius: 24px;
+  padding: clamp(22px, 3vw, 32px);
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card .ico {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.card h3 {
+  font-size: 1.45rem;
+}
+
+.card p {
+  font-size: 0.98rem;
+}
+
+.card.lead {
+  background: var(--espresso-800);
+  color: var(--on-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.card.lead p {
+  color: var(--on-dark-muted);
+}
+
+.card.lead .ico {
+  background: rgba(250, 204, 21, 0.16);
+  color: var(--gold-bright);
+}
+
+.card.acad {
+  background: linear-gradient(160deg, #fce9a6, var(--gold-bright) 70%);
+  color: var(--espresso-900);
+  box-shadow: var(--shadow-md);
+}
+
+.card.acad .ico {
+  background: rgba(26, 14, 10, 0.12);
+}
+
+.card.life {
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.card.life .ico {
+  background: var(--sand);
+  color: var(--amber-ink);
+}
+
+.card.life p {
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.chips li {
+  background: var(--sand);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--espresso-700);
+}
+
+.mini {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 0.93rem;
+}
+
+.mini li {
+  padding-left: 18px;
+  position: relative;
+}
+
+.mini li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.acad .mini li::before {
+  background: var(--espresso-800);
+}
+
+.journey {
+  margin-top: clamp(32px, 5vw, 56px);
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.stage {
+  padding: 22px clamp(18px, 3vw, 30px);
+  display: grid;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.stage:last-child {
+  border-bottom: 0;
+}
+
+.stage small {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--amber-ink);
+}
+
+.stage h4 {
+  font-size: 1.2rem;
+}
+
+.stage p {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+@media (min-width: 860px) {
+  .journey {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .stage {
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  .stage:last-child {
+    border-right: 0;
+  }
+}
+
+.journey-title {
+  margin: clamp(40px, 6vw, 64px) 0 14px;
+  font-size: 1.35rem;
+}
+
+/* filters */
+.toolbar {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pills::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  flex: none;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  font-weight: 600;
+  font-size: 0.93rem;
+  cursor: pointer;
+  color: var(--espresso-700);
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    transform 0.18s;
+}
+
+.pill:hover {
+  border-color: var(--amber);
+}
+
+.pill[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--espresso-900);
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+}
+
+.dark .pill {
+  background: rgba(253, 251, 247, 0.06);
+  border-color: var(--line-dark);
+  color: var(--on-dark);
+}
+
+.dark .pill[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--espresso-900);
+}
+
+.search {
+  position: relative;
+  max-width: 520px;
+}
+
+.search svg {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  padding: 0 16px 0 46px;
+}
+
+.search input:focus-visible {
+  outline-offset: 1px;
+}
+
+.count {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dark .count {
+  color: var(--on-dark-muted);
+}
+
+.grid-res {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.res {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+  align-content: space-between;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.22s,
+    box-shadow 0.22s;
+  min-width: 0;
+}
+
+.res:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.res h3 {
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+
+.res .sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.res-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.b-notes {
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.b-paper {
+  background: var(--espresso-800);
+  color: var(--gold-bright);
+}
+
+.b-syllabus {
+  background: transparent;
+  border: 1.5px solid var(--amber);
+  color: var(--amber-ink);
+}
+
+.b-cat {
+  background: var(--gold);
+  color: var(--espresso-900);
+}
+
+.dl {
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--amber-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+
+.dl:hover {
+  text-decoration: underline;
+}
+
+.dl.off {
+  color: var(--muted);
+  pointer-events: none;
+  font-weight: 500;
+}
+
+.empty {
+  border: 1.5px dashed var(--line);
+  border-radius: 20px;
+  padding: 34px 20px;
+  text-align: center;
+  color: var(--muted);
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.dark .empty {
+  border-color: var(--line-dark);
+  color: var(--on-dark-muted);
+}
+
+.note {
+  margin-top: 18px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* news */
+.news-layout {
+  display: grid;
+  gap: 28px;
+}
+
+@media (min-width: 1000px) {
+  .news-layout {
+    grid-template-columns: 1fr 340px;
+    align-items: start;
+  }
+}
+
+.grid-news {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.news {
+  background: rgba(253, 251, 247, 0.06);
+  border: 1px solid var(--line-dark);
+  border-radius: 20px;
+  padding: 22px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  transition:
+    transform 0.22s,
+    background 0.22s;
+  min-width: 0;
+}
+
+.news:hover {
+  transform: translateY(-3px);
+  background: rgba(253, 251, 247, 0.1);
+}
+
+.news h3 {
+  font-size: 1.2rem;
+}
+
+.news p {
+  color: var(--on-dark-muted);
+  font-size: 0.95rem;
+}
+
+.news .when {
+  font-size: 0.78rem;
+  color: var(--gold-bright);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cal {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 24px;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3);
+}
+
+.cal h3 {
+  font-size: 1.4rem;
+}
+
+.terms {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.terms li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  align-items: center;
+}
+
+.terms .t {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--espresso-800);
+}
+
+.terms .d {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cal .small {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* gallery */
+.grid-gal {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.gcard {
+  padding: 0;
+  border: 0;
+  background: var(--white);
+  border-radius: 22px;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+  display: grid;
+  min-width: 0;
+}
+
+.gcard:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.gmedia {
+  aspect-ratio: 4/3;
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+  background: var(--sand);
+}
+
+.gmedia svg,
+.gmedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s;
+}
+
+.gcard:hover .gmedia svg,
+.gcard:hover .gmedia img {
+  transform: scale(1.05);
+}
+
+.gmedia .badge {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+}
+
+.gbody {
+  padding: 16px 18px 20px;
+  display: grid;
+  gap: 4px;
+}
+
+.gbody h3 {
+  font-size: 1.12rem;
+}
+
+.gbody span {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* lightbox */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(26, 14, 10, 0.82);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px))
+    max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  animation: fade 0.22s ease both;
+}
+
+.lb-card {
+  background: var(--cream);
+  border-radius: 26px;
+  overflow: hidden;
+  width: min(100%, 860px);
+  max-height: 100%;
+  overflow-y: auto;
+  position: relative;
+  animation: pop 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.lb-media {
+  aspect-ratio: 16/10;
+  max-height: 56vh;
+  width: 100%;
+  background: var(--sand);
+}
+
+.lb-media svg,
+.lb-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lb-body {
+  padding: 22px clamp(20px, 4vw, 34px) 26px;
+  display: grid;
+  gap: 10px;
+}
+
+.lb-body h3 {
+  font-size: clamp(1.4rem, 3.4vw, 2rem);
+}
+
+.lb-body p {
+  color: var(--muted);
+}
+
+.lb-note {
+  font-size: 0.76rem;
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+.lb-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.lb-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(253, 251, 247, 0.94);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  z-index: 2;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* fees */
+.fee-grid {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 860px) {
+  .fee-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.fee {
+  border-radius: 24px;
+  padding: clamp(22px, 3vw, 30px);
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  box-shadow: var(--shadow-sm);
+}
+
+.fee small {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+}
+
+.fee .amt {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  margin-top: 6px;
+}
+
+.fee .amt span {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.fee p {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.fee.hot {
+  background: var(--espresso-800);
+  color: var(--on-dark);
+  border-color: var(--espresso-800);
+  box-shadow: var(--shadow-md);
+}
+
+.fee.hot small {
+  color: var(--gold-bright);
+}
+
+.fee.hot .amt span,
+.fee.hot p {
+  color: var(--on-dark-muted);
+}
+
+.fee-notes {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+@media (min-width: 860px) {
+  .fee-notes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.fnote {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 20px;
+  background: var(--white);
+}
+
+.fnote h4 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.fnote p {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.confirm {
+  margin-top: 22px;
+  border-radius: 22px;
+  background: #fef3c7;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  padding: 20px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.confirm p {
+  max-width: 62ch;
+  color: #5b3a0a;
+  font-size: 0.96rem;
+}
+
+.confirm b {
+  color: var(--espresso-900);
+}
+
+/* admissions + contact */
+.apply-grid {
+  display: grid;
+  gap: 28px;
+}
+
+@media (min-width: 960px) {
+  .apply-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: start;
+  }
+}
+
+.form {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 26px;
+  padding: clamp(20px, 3.4vw, 34px);
+  display: grid;
+  gap: 16px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.32);
+  min-width: 0;
+}
+
+.form h3 {
+  font-size: 1.55rem;
+}
+
+.row2 {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .row2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field label,
+.field legend {
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0;
+}
+
+fieldset.field {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.field input[type="text"],
+.field input[type="tel"],
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  padding: 12px 14px;
+}
+
+.field textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
+.seg {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+
+.seg label {
+  position: relative;
+  cursor: pointer;
+}
+
+.seg input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.seg span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+
+.seg input:checked + span {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--espresso-900);
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+}
+
+.seg input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.err {
+  color: #b91c1c;
+  font-size: 0.88rem;
+  min-height: 1.3em;
+}
+
+.preview {
+  border-radius: 16px;
+  background: var(--sand);
+  padding: 14px 16px;
+  font-size: 0.84rem;
+  color: var(--espresso-700);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 200px;
+  overflow: auto;
+  line-height: 1.5;
+}
+
+.preview-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--amber-ink);
+}
+
+.info {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.info h3 {
+  font-size: 1.5rem;
+}
+
+.info p {
+  color: var(--on-dark-muted);
+}
+
+.info-card {
+  border: 1px solid var(--line-dark);
+  border-radius: 22px;
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+  background: rgba(253, 251, 247, 0.05);
+}
+
+.dt {
+  display: grid;
+  gap: 2px;
+}
+
+.dt small {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+.dt a,
+.dt span {
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.dt a:hover {
+  text-decoration: underline;
+}
+
+.site-footer {
+  background: var(--espresso-900);
+  color: var(--on-dark-muted);
+  padding-block: 34px calc(34px + 64px);
+  font-size: 0.88rem;
+}
+
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-footer .brand b {
+  color: var(--on-dark);
+}
+
+.site-footer .brand span {
+  color: var(--gold-bright);
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--gold-bright);
+}
+
+/* floating whatsapp */
+.fab {
+  position: fixed;
+  z-index: 55;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 20px 0 16px;
+  border-radius: 999px;
+  background: var(--wa);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s;
+}
+
+.fab:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+@media (max-width: 420px) {
+  .fab span {
+    display: none;
+  }
+  .fab {
+    padding: 0 16px;
+  }
+}
+
+/* scroll reveals: visible at rest, animated only where the browser supports view timelines */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+</style>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="meta">
+      <span>4249 Knowe, Norton</span>
+      <span class="hours">Mon–Fri, 8:00 AM – 4:30 PM</span>
+      <a href="tel:+263778467640">+263 778 467 640</a>
+    </div>
+    <span class="pill-hot"><i></i>2027 Admissions Open</span>
+  </div>
+</div>
+
+<header class="site-header" id="header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Shalom Elite Junior School home">
+      <img
+        class="crest"
+        src="logo.jpg"
+        alt="Shalom Elite Junior School crest"
+        width="64"
+        height="64"
+      />
+      <div><b>Shalom Elite</b><span>Junior School</span></div>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#resources">Resources</a>
+      <a href="#news">News &amp; Calendar</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#fees">Fees</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-gold" href="#apply">Apply 2027</a>
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-expanded="false"
+        aria-controls="drawer"
+        aria-label="Open menu"
+      >
+        <span></span>
+      </button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <div class="wrap">
+      <a href="#about">About <span aria-hidden="true">→</span></a>
+      <a href="#resources">Resources <span aria-hidden="true">→</span></a>
+      <a href="#news">News &amp; Calendar <span aria-hidden="true">→</span></a>
+      <a href="#gallery">Gallery <span aria-hidden="true">→</span></a>
+      <a href="#fees">Fees <span aria-hidden="true">→</span></a>
+      <a href="#contact">Contact <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Nursery / ECD to Grade 7 · Norton, Zimbabwe</span>
+        <h1>More Than a School — <em>A Place to Belong.</em></h1>
+        <p class="lede">
+          Shalom Elite Junior School welcomes boys and girls from as early as
+          <b>18 months</b> through <b>Grade 7</b>, as day learners or boarders, on the
+          <b>ZIMSEC</b> curriculum. New ECD learners receive a <b>free start-up uniform</b>.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-gold btn-lg" id="heroWa" href="#apply" target="_blank" rel="noopener"
+            >Apply or inquire on WhatsApp</a
+          >
+          <a class="btn btn-ghost btn-lg" href="#resources">Notes &amp; Past Papers</a>
+        </div>
+        <ul class="facts" aria-label="Key facts">
+          <li>ZIMSEC curriculum</li>
+          <li>Day &amp; Boarding</li>
+          <li>Boys &amp; Girls</li>
+          <li>From 18 months</li>
+          <li>Free ECD start-up uniform</li>
+        </ul>
+        <p class="motto">Crest of Honour: Elevated to Serve</p>
+      </div>
+      <aside class="feature" aria-label="School highlights">
+        <div class="feature-top">
+          <img
+            class="crest"
+            src="logo.jpg"
+            alt="Shalom Elite Junior School crest"
+            width="64"
+            height="64"
+          />
+          <div>
+            <small>Junior School Headmaster</small>
+            <h3>Mr. George Vambe</h3>
+          </div>
+        </div>
+        <ul class="ticks">
+          <li>Private external examiners set and mark termly exams</li>
+          <li>Stephen R. Covey’s <i>7 Habits</i> leadership training</li>
+          <li>Small classes and low staff turnover</li>
+          <li>ECD playground</li>
+          <li>Swimming pool for ECD to Grade 5</li>
+          <li>Science lab and ICT</li>
+          <li>French, music, karate, art and public speaking</li>
+          <li>School transport</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="zig" aria-hidden="true"></div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Our uniqueness</span>
+        <h2>Character first. Standards that hold.</h2>
+        <p>
+          Parents choose Shalom Elite for three reasons that show up every day: leadership taught on
+          purpose, results measured by outsiders, and a campus with room to grow in.
+        </p>
+      </div>
+      <div class="trio">
+        <article class="card lead reveal">
+          <div class="ico">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3c3 3.2 4.5 5.4 4.5 7.6a4.5 4.5 0 0 1-9 0C7.5 8.4 9 6.2 12 3z" />
+              <path d="M12 15v6" />
+            </svg>
+          </div>
+          <h3>Leadership &amp; character</h3>
+          <p>
+            Learners are trained in Stephen R. Covey’s <i>7 Habits</i>, grounded in Christian
+            values, so honesty, initiative and service become routine.
+          </p>
+          <ul class="mini">
+            <li>7 Habits leadership training</li>
+            <li>Christian values in daily life</li>
+            <li>Public speaking from the early grades</li>
+          </ul>
+        </article>
+        <article class="card acad reveal">
+          <div class="ico">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M2 9l10-5 10 5-10 5z" />
+              <path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" />
+            </svg>
+          </div>
+          <h3>Academic standards</h3>
+          <p>
+            The ZIMSEC curriculum is taught in small classes, and private external examiners set and
+            mark the termly exams, so progress is measured fairly.
+          </p>
+          <ul class="mini">
+            <li>ZIMSEC curriculum</li>
+            <li>External examiners each term</li>
+            <li>Low learner-to-teacher ratio</li>
+            <li>Low staff turnover</li>
+          </ul>
+        </article>
+        <article class="card life reveal">
+          <div class="ico">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 20h18" />
+              <path d="M5 20V9l7-5 7 5v11" />
+              <path d="M10 20v-5h4v5" />
+            </svg>
+          </div>
+          <h3>Campus life</h3>
+          <p>
+            There is space to play, swim, make music and try something new, with transport to bring
+            day learners in.
+          </p>
+          <ul class="chips">
+            <li>Swimming pool</li>
+            <li>ECD playground</li>
+            <li>Science lab</li>
+            <li>ICT</li>
+            <li>French</li>
+            <li>Music &amp; marimba</li>
+            <li>Karate</li>
+            <li>Art</li>
+            <li>Public speaking</li>
+            <li>School transport</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="journey-title reveal">The student journey</h3>
+      <div class="journey reveal">
+        <div class="stage">
+          <small>Nursery / ECD</small>
+          <h4>A gentle start</h4>
+          <p>
+            Children join from 18 months, with a playground, caring teachers and a free start-up
+            uniform for new learners.
+          </p>
+        </div>
+        <div class="stage">
+          <small>Grades 1–4</small>
+          <h4>Strong foundations</h4>
+          <p>
+            Literacy, numeracy, French, music and art in small classes, with the 7 Habits taught
+            from the start.
+          </p>
+        </div>
+        <div class="stage">
+          <small>Grades 5–7</small>
+          <h4>Ready to lead</h4>
+          <p>
+            Science lab, ICT and public speaking prepare learners for ZIMSEC and for the next
+            school.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white" id="resources">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Notes, past papers &amp; syllabi</span>
+        <h2>Everything learners need to revise.</h2>
+        <p>Pick a level or search by subject. The school adds new files every term.</p>
+      </div>
+      <div class="toolbar">
+        <div class="pills" id="resFilters" role="group" aria-label="Filter by level"></div>
+        <div class="search">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <label class="sr" for="resSearch">Search resources</label>
+          <input
+            id="resSearch"
+            type="search"
+            placeholder="Search by title, subject or type"
+            autocomplete="off"
+          />
+        </div>
+        <div class="count" id="resCount" aria-live="polite"></div>
+      </div>
+      <div class="grid-res" id="resGrid"></div>
+      <p class="note">
+        Files marked “Coming soon” are being prepared. Ask the office on WhatsApp if you need one
+        sooner.
+      </p>
+    </div>
+  </section>
+
+  <section class="band dark" id="news">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">News &amp; term calendar</span>
+        <h2>What is happening at Shalom Elite.</h2>
+        <p>Trips, heritage learning and enrolment updates for the year ahead.</p>
+      </div>
+      <div class="news-layout">
+        <div>
+          <div class="toolbar">
+            <div class="pills" id="newsFilters" role="group" aria-label="Filter news"></div>
+            <div class="count" id="newsCount" aria-live="polite"></div>
+          </div>
+          <div class="grid-news" id="newsGrid"></div>
+        </div>
+        <aside class="cal reveal" aria-label="Term calendar">
+          <span class="eyebrow">Term calendar</span>
+          <h3>2027 at a glance</h3>
+          <ul class="terms" id="terms"></ul>
+          <p class="small">
+            Office hours: Mon–Fri, 8:00 AM – 4:30 PM. Ask for exact term dates and open days on
+            WhatsApp.
+          </p>
+          <a class="btn btn-dark" href="#apply">Ask about 2027</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="gallery">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Photo gallery &amp; achievements</span>
+        <h2>Moments that make us who we are.</h2>
+        <p>Heritage, sport, classroom discovery and celebration. Tap any card to see it larger.</p>
+      </div>
+      <div class="toolbar">
+        <div class="pills" id="galFilters" role="group" aria-label="Filter gallery"></div>
+      </div>
+      <div class="grid-gal" id="galGrid"></div>
+    </div>
+  </section>
+
+  <section class="band white" id="fees">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Fee guide</span>
+        <h2>Clear costs, no surprises.</h2>
+        <p>
+          These are reported estimates per term. Please confirm the current figures with the office
+          before you plan.
+        </p>
+      </div>
+      <div class="fee-grid">
+        <article class="fee hot reveal">
+          <small>ECD · Boarding</small>
+          <div class="amt">~$400 <span>/ term</span></div>
+          <p>Nursery and ECD boarders.</p>
+        </article>
+        <article class="fee reveal">
+          <small>Primary · Boarding</small>
+          <div class="amt">~$350 <span>/ term</span></div>
+          <p>Grades 1 to 7 boarders.</p>
+        </article>
+        <article class="fee reveal">
+          <small>Boarders · Groceries</small>
+          <div class="amt">~$70 <span>/ term</span></div>
+          <p>Estimated groceries on top of boarding fees.</p>
+        </article>
+      </div>
+      <div class="fee-notes">
+        <div class="fnote reveal">
+          <h4>Day scholars</h4>
+          <p>Day fees differ from boarding. Ask the office for the current day rate.</p>
+        </div>
+        <div class="fnote reveal">
+          <h4>Transport</h4>
+          <p>School transport is available. The cost depends on your route.</p>
+        </div>
+        <div class="fnote reveal">
+          <h4>Trips</h4>
+          <p>Educational excursions may be charged separately when they are scheduled.</p>
+        </div>
+      </div>
+      <div class="confirm reveal">
+        <p>
+          <b>Confirm before you decide.</b> Termly fees and boarding availability change. The office
+          will give you exact current figures.
+        </p>
+        <a class="btn btn-wa" id="feeWa" href="#apply" target="_blank" rel="noopener"
+          >Confirm fees on WhatsApp</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark" id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Admissions 2027</span>
+        <h2>Tell us about your child.</h2>
+        <p>
+          Fill in the form and we will build the WhatsApp message for you. Nothing is sent until you
+          press send in WhatsApp.
+        </p>
+      </div>
+      <div class="apply-grid">
+        <form class="form reveal" id="apply" novalidate>
+          <h3>Admission enquiry</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="learnerName">Learner name</label
+              ><input
+                id="learnerName"
+                type="text"
+                autocomplete="off"
+                placeholder="e.g. Tendai Moyo"
+              />
+            </div>
+            <div class="field">
+              <label for="ageGrade">Age / current grade</label
+              ><input
+                id="ageGrade"
+                type="text"
+                autocomplete="off"
+                placeholder="e.g. 5 years, ECD B"
+              />
+            </div>
+          </div>
+          <div class="field">
+            <label for="level">Level applying for</label>
+            <select id="level">
+              <option>Nursery / ECD</option>
+              <option>Grade 1</option>
+              <option>Grade 2</option>
+              <option>Grade 3</option>
+              <option>Grade 4</option>
+              <option>Grade 5</option>
+              <option>Grade 6</option>
+              <option>Grade 7</option>
+            </select>
+          </div>
+          <fieldset class="field">
+            <legend>Attendance option</legend>
+            <div class="seg">
+              <label
+                ><input type="radio" name="attend" value="Boarding" checked /><span
+                  >Boarding</span
+                ></label
+              >
+              <label><input type="radio" name="attend" value="Day" /><span>Day</span></label>
+              <label
+                ><input type="radio" name="attend" value="Day + Transport" /><span
+                  >Day + Transport</span
+                ></label
+              >
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="parentPhone">Parent phone</label
+            ><input
+              id="parentPhone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="e.g. 0771 234 567"
+            />
+          </div>
+          <div class="field">
+            <label for="notes">Notes</label
+            ><textarea
+              id="notes"
+              placeholder="Anything we should know, such as preferred start term or questions about fees."
+            ></textarea>
+          </div>
+          <div class="err" id="formErr" role="alert"></div>
+          <div>
+            <div class="preview-label">Message preview</div>
+            <div class="preview" id="preview"></div>
+          </div>
+          <a class="btn btn-wa btn-lg" id="waSend" href="#apply" target="_blank" rel="noopener"
+            >Send on WhatsApp</a
+          >
+        </form>
+
+        <div class="info reveal">
+          <h3>Visit or call us</h3>
+          <p>Prefer to talk? The office is open on weekdays and happy to arrange a campus tour.</p>
+          <div class="info-card">
+            <div class="dt"><small>Address</small><span>4249 Knowe, Norton, Zimbabwe</span></div>
+            <div class="dt">
+              <small>Plus Code</small
+              ><a
+                href="https://www.google.com/maps/search/?api=1&query=3MV7%2B4FM%20Norton%20Zimbabwe"
+                target="_blank"
+                rel="noopener"
+                >3MV7+4FM</a
+              >
+            </div>
+            <div class="dt"><small>Hours</small><span>Mon–Fri, 8:00 AM – 4:30 PM</span></div>
+            <div class="dt">
+              <small>Phone</small
+              ><span
+                ><a href="tel:+263778467640">+263 778 467 640</a> ·
+                <a href="tel:0772613552">0772 613 552</a> ·
+                <a href="tel:+263712461266">+263 71 246 1266</a></span
+              >
+            </div>
+            <div class="dt">
+              <small>Email</small><a href="mailto:shalomadm3@gmail.com">shalomadm3@gmail.com</a>
+            </div>
+            <div class="dt">
+              <small>Facebook</small
+              ><a
+                href="https://www.facebook.com/search/top?q=Shalom%20Elite%20Junior%20School"
+                target="_blank"
+                rel="noopener"
+                >Shalom Elite Junior School</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand">
+      <img
+        class="crest"
+        src="logo.jpg"
+        alt="Shalom Elite Junior School crest"
+        width="64"
+        height="64"
+      />
+      <div><b>Shalom Elite Junior School</b><span>Crest of Honour: Elevated to Serve</span></div>
+    </div>
+    <div>
+      4249 Knowe, Norton · Plus Code 3MV7+4FM · <a href="tel:+263778467640">+263 778 467 640</a>
+    </div>
+    <div>© <span id="yr">2026</span> Shalom Elite Junior School</div>
+  </div>
+</footer>
+
+<a
+  class="fab"
+  id="fab"
+  href="#apply"
+  target="_blank"
+  rel="noopener"
+  aria-label="Chat with the school on WhatsApp"
+>
+  <svg
+    width="26"
+    height="26"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z" />
+    <path
+      d="M8.8 9.2c.3 2.2 2.3 4.4 4.9 5.1l1.2-1.3-1.7-1-1 .6a3.7 3.7 0 0 1-1.6-1.6l.6-1-1-1.7z"
+      fill="currentColor"
+      stroke="none"
+    />
+  </svg>
+  <span>WhatsApp</span>
+</a>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lb-card">
+    <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <div class="lb-media" id="lbMedia"></div>
+    <div class="lb-body">
+      <span class="badge b-cat" id="lbBadge"></span>
+      <h3 id="lbTitle"></h3>
+      <p id="lbText"></p>
+      <p class="lb-note" id="lbNote"></p>
+      <div class="lb-nav">
+        <button class="btn btn-dark" id="lbPrev" type="button">← Previous</button>
+        <button class="btn btn-dark" id="lbNext" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Shalom Elite Junior School: content the school can edit.
+   Everything on the page that changes each term lives in this file. */
+
+var WHATSAPP_NUMBER = "263778467640";
+
+/* ---------- DATA: the school edits these arrays ---------- */
+/* Resources: add a PDF by setting url to its published path, e.g. "papers/grade7-maths-2026.pdf". level: ecd | g14 | g57. type: Notes | Past Paper | Syllabus */
+
+var LEVELS = { all: "All Grades", ecd: "ECD", g14: "Grades 1–4", g57: "Grades 5–7" };
+
+var LEVEL_TAG = { ecd: "ECD", g14: "Grades 1–4", g57: "Grades 5–7" };
+
+var RESOURCES = [
+  {
+    title: "ECD Numeracy Activity Notes",
+    subject: "Mathematics",
+    type: "Notes",
+    level: "ecd",
+    url: "",
+  },
+  {
+    title: "ECD Literacy & Phonics Notes",
+    subject: "English",
+    type: "Notes",
+    level: "ecd",
+    url: "",
+  },
+  {
+    title: "ECD Learning Areas Syllabus",
+    subject: "ECD Framework",
+    type: "Syllabus",
+    level: "ecd",
+    url: "",
+  },
+  {
+    title: "Grade 3 Mathematics Notes",
+    subject: "Mathematics",
+    type: "Notes",
+    level: "g14",
+    url: "",
+  },
+  {
+    title: "Grade 4 English Language Notes",
+    subject: "English",
+    type: "Notes",
+    level: "g14",
+    url: "",
+  },
+  { title: "Grade 2 Shona Reading Notes", subject: "Shona", type: "Notes", level: "g14", url: "" },
+  {
+    title: "Grade 1–4 Mathematics Syllabus",
+    subject: "Mathematics",
+    type: "Syllabus",
+    level: "g14",
+    url: "",
+  },
+  {
+    title: "Grade 4 Mathematics Past Paper",
+    subject: "Mathematics",
+    type: "Past Paper",
+    level: "g14",
+    url: "",
+  },
+  {
+    title: "Grade 5 Science & Technology Notes",
+    subject: "Science & Technology",
+    type: "Notes",
+    level: "g57",
+    url: "",
+  },
+  {
+    title: "Grade 6 Heritage Social Studies Notes",
+    subject: "Heritage Social Studies",
+    type: "Notes",
+    level: "g57",
+    url: "",
+  },
+  {
+    title: "Grade 7 English Paper 1 Past Paper",
+    subject: "English",
+    type: "Past Paper",
+    level: "g57",
+    url: "",
+  },
+  {
+    title: "Grade 7 Mathematics Past Paper",
+    subject: "Mathematics",
+    type: "Past Paper",
+    level: "g57",
+    url: "",
+  },
+  {
+    title: "Grade 7 Science & Technology Past Paper",
+    subject: "Science & Technology",
+    type: "Past Paper",
+    level: "g57",
+    url: "",
+  },
+  { title: "Grade 5–7 ICT Syllabus", subject: "ICT", type: "Syllabus", level: "g57", url: "" },
+  {
+    title: "Grade 5–7 French Starter Notes",
+    subject: "French",
+    type: "Notes",
+    level: "g57",
+    url: "",
+  },
+];
+/* News: cat is trips | announce */
+
+var NEWS = [
+  {
+    cat: "announce",
+    when: "2027 intake",
+    title: "2027 enrolment is open",
+    text: "Places are open from Nursery / ECD to Grade 6 for boarding and day learners. Contact the office to reserve a place.",
+  },
+  {
+    cat: "trips",
+    when: "Grades 3–4",
+    title: "Grade 3–4 educational excursion",
+    text: "Younger learners step out of the classroom for a guided day of observing, asking questions and writing about what they find.",
+  },
+  {
+    cat: "trips",
+    when: "Grades 5–7",
+    title: "Grade 5–7 educational excursion",
+    text: "Senior primary learners link Science and Social Studies lessons to real places, with a trip leader and a learning brief.",
+  },
+  {
+    cat: "trips",
+    when: "Heritage",
+    title: "Cultural & heritage learning",
+    text: "Culture Corner displays and storytelling keep Zimbabwean traditions, dress and crafts part of everyday learning.",
+  },
+  {
+    cat: "trips",
+    when: "Field trip",
+    title: "Lake Mutirikwi trips",
+    text: "Learners travel to Lake Mutirikwi for geography, nature and team-building beyond the classroom.",
+  },
+  {
+    cat: "announce",
+    when: "Campus",
+    title: "Campus milestones",
+    text: "Swimming for ECD to Grade 5, the ECD playground, the science lab and ICT room keep growing the learning space.",
+  },
+];
+
+var NEWS_CATS = { all: "All", trips: "Trips & Events", announce: "Announcements" };
+/* Terms: fill in dates once confirmed, e.g. "13 Jan – 9 Apr" */
+
+var TERMS = [
+  { name: "Term 1", dates: "" },
+  { name: "Term 2", dates: "" },
+  { name: "Term 3", dates: "" },
+];
+/* Gallery: add a photo by setting img to a published image path or data: URI. Without img, an illustration is shown. cat: academics | culture | leadership */
+
+var GAL_CATS = {
+  all: "All",
+  academics: "Academics",
+  culture: "Culture & Sports",
+  leadership: "Leadership & Awards",
+};
+
+var GAL_TAG = {
+  academics: "Academics",
+  culture: "Culture & Sports",
+  leadership: "Leadership & Awards",
+};
+
+var GALLERY = [
+  {
+    cat: "culture",
+    motif: "heritage",
+    title: "Culture Corner heritage displays",
+    text: "Learners present traditional crafts, dress and stories in the Culture Corner, keeping Zimbabwean heritage part of everyday learning.",
+    img: "culture-corner.jpg",
+  },
+  {
+    cat: "culture",
+    motif: "race",
+    title: "Running races",
+    text: "Race days bring the whole school to the track, where learners practise effort, fair play and cheering each other on.",
+    img: "running-races.jpg",
+  },
+  {
+    cat: "academics",
+    motif: "classroom",
+    title: "Classroom engagement",
+    text: "Small classes mean every learner is seen, heard and encouraged to ask questions.",
+    img: "classroom.jpg",
+  },
+  {
+    cat: "leadership",
+    motif: "prize",
+    title: "Prize-giving day",
+    text: "Families gather to celebrate academic effort and good character together.",
+    img: "prize-giving.jpg",
+  },
+  {
+    cat: "culture",
+    motif: "swim",
+    title: "Swimming sessions",
+    text: "Swimming is part of the programme for ECD to Grade 5, building confidence and water safety.",
+    img: "swimming.jpg",
+  },
+  {
+    cat: "academics",
+    motif: "trip",
+    title: "Educational field trips",
+    text: "Trips such as Lake Mutirikwi take lessons outdoors and give learners something real to write and talk about.",
+    img: "field-trip.jpg",
+  },
+  {
+    cat: "leadership",
+    motif: "habits",
+    title: "7 Habits leadership",
+    text: "Learners practise the habits from Stephen R. Covey’s 7 Habits, alongside Christian values, in everyday school life.",
+    img: "",
+  },
+  {
+    cat: "academics",
+    motif: "science",
+    title: "Science lab discovery",
+    text: "Hands-on experiments in the science lab turn curiosity into understanding.",
+    img: "",
+  },
+];
+
+
+(function () {
+  "use strict";
+
+  /* ---------- small helpers ---------- */
+
+  function waLink(t) {
+    return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(t);
+  }
+
+  function $(s, r) {
+    return (r || document).querySelector(s);
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ---------- filter buttons (used by resources, news and gallery) ---------- */
+
+  function makePills(el, opts, current, onPick) {
+    var html = "";
+    Object.keys(opts).forEach(function (k) {
+      html +=
+        '<button type="button" class="pill" data-k="' +
+        k +
+        '" aria-pressed="' +
+        (k === current) +
+        '">' +
+        esc(opts[k]) +
+        "</button>";
+    });
+    el.innerHTML = html;
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest(".pill");
+      if (!b) return;
+      el.querySelectorAll(".pill").forEach(function (p) {
+        p.setAttribute("aria-pressed", p === b ? "true" : "false");
+      });
+      onPick(b.getAttribute("data-k"));
+    });
+  }
+
+  /* ---------- resources ---------- */
+  var resLevel = "all",
+    resQ = "";
+
+  function renderRes() {
+    var q = resQ.toLowerCase().trim();
+    var list = RESOURCES.filter(function (r) {
+      if (resLevel !== "all" && r.level !== resLevel) return false;
+      if (!q) return true;
+      return (
+        (r.title + " " + r.subject + " " + r.type + " " + LEVEL_TAG[r.level])
+          .toLowerCase()
+          .indexOf(q) > -1
+      );
+    });
+    var grid = $("#resGrid");
+    $("#resCount").textContent =
+      "Showing " + list.length + " of " + RESOURCES.length + " resources";
+    if (!list.length) {
+      grid.innerHTML =
+        '<div class="empty" style="grid-column:1/-1"><strong>No matching resources</strong><span>Try a different level or a shorter search, such as “maths” or “past paper”.</span><button class="btn btn-dark" type="button" id="resReset">Clear filters</button></div>';
+      $("#resReset").onclick = function () {
+        resLevel = "all";
+        resQ = "";
+        $("#resSearch").value = "";
+        setPressed($("#resFilters"), "all");
+        renderRes();
+      };
+      return;
+    }
+    grid.innerHTML = list
+      .map(function (r) {
+        var bcls =
+          r.type === "Notes" ? "b-notes" : r.type === "Past Paper" ? "b-paper" : "b-syllabus";
+        var act = r.url
+          ? '<a class="dl" href="' +
+            esc(r.url) +
+            '" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>'
+          : '<span class="dl off">Coming soon</span>';
+        return (
+          '<article class="res"><div style="display:grid;gap:8px"><span class="badge ' +
+          bcls +
+          '">' +
+          esc(r.type) +
+          "</span><h3>" +
+          esc(r.title) +
+          '</h3><div class="sub">' +
+          esc(r.subject) +
+          " · " +
+          esc(LEVEL_TAG[r.level]) +
+          '</div></div><div class="res-foot">' +
+          act +
+          "</div></article>"
+        );
+      })
+      .join("");
+  }
+
+  function setPressed(el, k) {
+    el.querySelectorAll(".pill").forEach(function (p) {
+      p.setAttribute("aria-pressed", p.getAttribute("data-k") === k ? "true" : "false");
+    });
+  }
+  makePills($("#resFilters"), LEVELS, "all", function (k) {
+    resLevel = k;
+    renderRes();
+  });
+  $("#resSearch").addEventListener("input", function (e) {
+    resQ = e.target.value;
+    renderRes();
+  });
+  renderRes();
+
+  /* ---------- news ---------- */
+  var newsCat = "all";
+
+  function renderNews() {
+    var list = NEWS.filter(function (n) {
+      return newsCat === "all" || n.cat === newsCat;
+    });
+    $("#newsCount").textContent = list.length + " " + (list.length === 1 ? "update" : "updates");
+    $("#newsGrid").innerHTML = list.length
+      ? list
+          .map(function (n) {
+            return (
+              '<article class="news"><span class="when">' +
+              esc(n.when) +
+              "</span><h3>" +
+              esc(n.title) +
+              "</h3><p>" +
+              esc(n.text) +
+              "</p></article>"
+            );
+          })
+          .join("")
+      : '<div class="empty" style="grid-column:1/-1">Nothing here yet. Check back soon.</div>';
+  }
+  makePills($("#newsFilters"), NEWS_CATS, "all", function (k) {
+    newsCat = k;
+    renderNews();
+  });
+  renderNews();
+  $("#terms").innerHTML = TERMS.map(function (t) {
+    return (
+      '<li><span class="t">' +
+      esc(t.name) +
+      ' 2027</span><span class="d">' +
+      (t.dates ? esc(t.dates) : "Dates confirmed by the office") +
+      "</span></li>"
+    );
+  }).join("");
+
+  /* ---------- gallery art ---------- */
+  var gid = 0;
+
+  function grad(a, b) {
+    gid++;
+    return {
+      id: "g" + gid,
+      def:
+        '<defs><linearGradient id="g' +
+        gid +
+        '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' +
+        a +
+        '"/><stop offset="1" stop-color="' +
+        b +
+        '"/></linearGradient></defs>',
+    };
+  }
+
+  function art(m) {
+    var g,
+      s = "";
+    switch (m) {
+      case "heritage":
+        g = grad("#FACC15", "#D97706");
+        s = g.def + '<rect width="400" height="300" fill="url(#' + g.id + ')"/>';
+        for (var r = 0; r < 4; r++) {
+          for (var c = 0; c < 11; c++) {
+            var x = c * 40 - (r % 2 ? 20 : 0),
+              y = 24 + r * 30;
+            s +=
+              '<polygon points="' +
+              x +
+              "," +
+              (y + 26) +
+              " " +
+              (x + 20) +
+              "," +
+              y +
+              " " +
+              (x + 40) +
+              "," +
+              (y + 26) +
+              '" fill="' +
+              (r % 2 ? "#3E2723" : "#1A0E0A") +
+              '"/>';
+          }
+        }
+        s +=
+          '<path d="M165 300C140 255 142 215 168 190H232C258 215 260 255 235 300Z" fill="#2C1810"/><rect x="160" y="178" width="80" height="16" rx="6" fill="#1A0E0A"/><path d="M152 245H248" stroke="#FACC15" stroke-width="5" stroke-dasharray="12 8"/>';
+        break;
+      case "race":
+        g = grad("#3E2723", "#1A0E0A");
+        s = g.def + '<rect width="400" height="300" fill="url(#' + g.id + ')"/>';
+        for (var i = 0; i < 4; i++) {
+          s +=
+            '<path d="M-20 ' +
+            (250 - i * 34) +
+            "Q200 " +
+            (110 - i * 18) +
+            " 420 " +
+            (190 - i * 30) +
+            '" fill="none" stroke="#FDFBF7" stroke-opacity=".55" stroke-width="3" stroke-dasharray="14 10"/>';
+        }
+        for (var k = 0; k < 6; k++) {
+          s +=
+            '<rect x="' +
+            (330 + (k % 2) * 14) +
+            '" y="' +
+            (30 + k * 14) +
+            '" width="14" height="14" fill="' +
+            ((k + Math.floor(k / 2)) % 2 ? "#FDFBF7" : "#FACC15") +
+            '" />';
+        }
+        s +=
+          '<circle cx="190" cy="120" r="42" fill="#FACC15"/><circle cx="190" cy="120" r="32" fill="none" stroke="#92400E" stroke-width="3"/><text x="190" y="134" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="40" fill="#1A0E0A">1</text>';
+        break;
+      case "classroom":
+        g = grad("#F5EDE0", "#E8D5B0");
+        s =
+          g.def +
+          '<rect width="400" height="300" fill="url(#' +
+          g.id +
+          ')"/><rect x="60" y="34" width="280" height="130" rx="10" fill="#2C1810"/><rect x="70" y="44" width="260" height="110" rx="6" fill="#3E2723"/><path d="M92 76H220M92 98H280M92 120H190" stroke="#FDFBF7" stroke-opacity=".8" stroke-width="5" stroke-linecap="round"/><circle cx="290" cy="124" r="14" fill="#FACC15"/><rect x="48" y="196" width="84" height="12" rx="4" fill="#D97706"/><rect x="158" y="196" width="84" height="12" rx="4" fill="#D97706"/><rect x="268" y="196" width="84" height="12" rx="4" fill="#D97706"/><path d="M60 208V262M120 208V262M170 208V262M230 208V262M280 208V262M340 208V262" stroke="#3E2723" stroke-width="6" stroke-linecap="round"/><rect x="62" y="182" width="26" height="14" rx="2" fill="#92400E"/><rect x="176" y="182" width="26" height="14" rx="2" fill="#2C1810"/>';
+        break;
+      case "prize":
+        g = grad("#2C1810", "#1A0E0A");
+        s = g.def + '<rect width="400" height="300" fill="url(#' + g.id + ')"/>';
+        for (var a = 0; a < 14; a++) {
+          var an = (a / 14) * Math.PI * 2;
+          s +=
+            '<line x1="200" y1="140" x2="' +
+            (200 + Math.cos(an) * 260) +
+            '" y2="' +
+            (140 + Math.sin(an) * 260) +
+            '" stroke="#FACC15" stroke-opacity=".08" stroke-width="14"/>';
+        }
+        s +=
+          '<path d="M150 70H250V120C250 152 228 172 200 172C172 172 150 152 150 120Z" fill="#FACC15"/><path d="M150 82H122C122 118 138 134 156 136M250 82H278C278 118 262 134 244 136" fill="none" stroke="#EAB308" stroke-width="10" stroke-linecap="round"/><rect x="190" y="170" width="20" height="40" fill="#EAB308"/><rect x="156" y="208" width="88" height="26" rx="6" fill="#D97706"/><rect x="140" y="232" width="120" height="16" rx="6" fill="#FACC15"/><path d="M200 94l8 17 19 3-14 13 4 19-17-9-17 9 4-19-14-13 19-3z" fill="#92400E"/>';
+        break;
+      case "swim":
+        g = grad("#1E5A6B", "#2C8095");
+        s = g.def + '<rect width="400" height="300" fill="url(#' + g.id + ')"/>';
+        for (var w = 0; w < 5; w++) {
+          s +=
+            '<path d="M-10 ' +
+            (120 + w * 36) +
+            "Q50 " +
+            (96 + w * 36) +
+            " 100 " +
+            (120 + w * 36) +
+            "T200 " +
+            (120 + w * 36) +
+            "T300 " +
+            (120 + w * 36) +
+            "T410 " +
+            (120 + w * 36) +
+            '" fill="none" stroke="#FDFBF7" stroke-opacity="' +
+            (0.5 - w * 0.07) +
+            '" stroke-width="5" stroke-linecap="round"/>';
+        }
+        for (var f = 0; f < 10; f++) {
+          s +=
+            '<circle cx="' +
+            (20 + f * 40) +
+            '" cy="70" r="11" fill="' +
+            (f % 2 ? "#FDFBF7" : "#FACC15") +
+            '"/>';
+        }
+        s += '<path d="M0 70H400" stroke="#FDFBF7" stroke-opacity=".5" stroke-width="2"/>';
+        break;
+      case "trip":
+        g = grad("#FDE68A", "#FDBA74");
+        s =
+          g.def +
+          '<rect width="400" height="300" fill="url(#' +
+          g.id +
+          ')"/><circle cx="300" cy="86" r="42" fill="#FFFBEB" fill-opacity=".9"/><path d="M0 200L90 120L170 190L250 110L400 210V300H0Z" fill="#92400E"/><path d="M0 235L110 165L220 240L320 175L400 225V300H0Z" fill="#3E2723"/><path d="M0 262Q100 244 200 262T400 262V300H0Z" fill="#2C8095"/><path d="M40 278Q90 270 140 278M230 282Q290 272 350 282" stroke="#FDFBF7" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>';
+        break;
+      case "habits":
+        g = grad("#3E2723", "#1A0E0A");
+        s =
+          g.def +
+          '<rect width="400" height="300" fill="url(#' +
+          g.id +
+          ')"/><circle cx="200" cy="150" r="96" fill="none" stroke="#FACC15" stroke-opacity=".35" stroke-width="2"/>';
+        for (var h = 0; h < 7; h++) {
+          var ha = -Math.PI / 2 + (h / 7) * Math.PI * 2;
+          s +=
+            '<circle cx="' +
+            (200 + Math.cos(ha) * 96).toFixed(1) +
+            '" cy="' +
+            (150 + Math.sin(ha) * 96).toFixed(1) +
+            '" r="13" fill="#FACC15"/>';
+        }
+        s +=
+          '<rect x="190" y="150" width="20" height="62" rx="4" fill="#FDFBF7"/><path d="M200 92C214 112 220 124 220 136C220 148 210 154 200 154C190 154 180 148 180 136C180 124 186 112 200 92Z" fill="#FACC15"/><path d="M200 116C207 126 209 131 209 136C209 142 205 146 200 146C195 146 191 142 191 136C191 131 193 126 200 116Z" fill="#D97706"/>';
+        break;
+      default:
+        g = grad("#FEF3C7", "#FCD34D");
+        s =
+          g.def +
+          '<rect width="400" height="300" fill="url(#' +
+          g.id +
+          ')"/><path d="M170 50H230V120L286 224C296 244 284 262 262 262H138C116 262 104 244 114 224L170 120Z" fill="#FDFBF7" stroke="#2C1810" stroke-width="6" stroke-linejoin="round"/><path d="M142 196H258L284 230C290 244 282 252 266 252H134C118 252 110 244 116 230Z" fill="#D97706"/><rect x="160" y="42" width="80" height="14" rx="6" fill="#2C1810"/><circle cx="190" cy="170" r="9" fill="#FACC15"/><circle cx="222" cy="148" r="6" fill="#FACC15"/><circle cx="206" cy="124" r="5" fill="#FACC15"/>';
+    }
+    return (
+      '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration" xmlns="http://www.w3.org/2000/svg">' +
+      s +
+      "</svg>"
+    );
+  }
+
+  function media(item) {
+    return item.img
+      ? '<img src="' + esc(item.img) + '" alt="' + esc(item.title) + '" loading="lazy">'
+      : art(item.motif);
+  }
+
+  /* ---------- gallery ---------- */
+  var galCat = "all",
+    galView = [];
+
+  function renderGal() {
+    galView = GALLERY.filter(function (g) {
+      return galCat === "all" || g.cat === galCat;
+    });
+    $("#galGrid").innerHTML = galView.length
+      ? galView
+          .map(function (g, i) {
+            return (
+              '<button type="button" class="gcard reveal" data-i="' +
+              i +
+              '" aria-label="View ' +
+              esc(g.title) +
+              '"><div class="gmedia">' +
+              media(g) +
+              '<span class="badge b-cat">' +
+              esc(GAL_TAG[g.cat]) +
+              '</span></div><div class="gbody"><h3>' +
+              esc(g.title) +
+              "</h3><span>Tap to enlarge</span></div></button>"
+            );
+          })
+          .join("")
+      : '<div class="empty" style="grid-column:1/-1">No photos in this category yet.</div>';
+  }
+  makePills($("#galFilters"), GAL_CATS, "all", function (k) {
+    galCat = k;
+    renderGal();
+  });
+  renderGal();
+
+  /* ---------- lightbox ---------- */
+  var lb = $("#lb"),
+    lbIdx = 0,
+    lastFocus = null;
+
+  function showLb(i) {
+    lbIdx = (i + galView.length) % galView.length;
+    var g = galView[lbIdx];
+    $("#lbMedia").innerHTML = media(g);
+    $("#lbBadge").textContent = GAL_TAG[g.cat];
+    $("#lbTitle").textContent = g.title;
+    $("#lbText").textContent = g.text;
+    $("#lbNote").textContent = g.img
+      ? ""
+      : "Illustration. The school can replace it with a real photo.";
+  }
+
+  function openLb(i) {
+    lastFocus = document.activeElement;
+    showLb(i);
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    $("#lbClose").focus();
+  }
+
+  function closeLb() {
+    lb.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $("#galGrid").addEventListener("click", function (e) {
+    var b = e.target.closest(".gcard");
+    if (b) openLb(+b.getAttribute("data-i"));
+  });
+  $("#lbClose").onclick = closeLb;
+  $("#lbPrev").onclick = function () {
+    showLb(lbIdx - 1);
+  };
+  $("#lbNext").onclick = function () {
+    showLb(lbIdx + 1);
+  };
+  lb.addEventListener("click", function (e) {
+    if (e.target === lb) closeLb();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") closeLb();
+    else if (e.key === "ArrowLeft") showLb(lbIdx - 1);
+    else if (e.key === "ArrowRight") showLb(lbIdx + 1);
+    else if (e.key === "Tab") {
+      var f = lb.querySelectorAll("button");
+      var first = f[0],
+        last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  /* ---------- WhatsApp form ---------- */
+
+  function val(id) {
+    return $("#" + id).value.trim();
+  }
+
+  function buildMsg() {
+    var att = ($('input[name="attend"]:checked') || {}).value || "";
+    var lines = [
+      "*2027 Admission Enquiry – Shalom Elite Junior School*",
+      "",
+      "Learner name: " + (val("learnerName") || "-"),
+      "Age / grade: " + (val("ageGrade") || "-"),
+      "Level applying for: " + $("#level").value,
+      "Attendance: " + att,
+      "Parent phone: " + (val("parentPhone") || "-"),
+    ];
+    if (val("notes")) lines.push("", "Notes: " + val("notes"));
+    lines.push("", "Please send admission details and current fees. Thank you.");
+    return lines.join("\n");
+  }
+
+  function refreshForm() {
+    var m = buildMsg();
+    $("#preview").textContent = m;
+    $("#waSend").href = waLink(m);
+  }
+  $("#apply").addEventListener("input", function () {
+    $("#formErr").textContent = "";
+    $("#learnerName").removeAttribute("aria-invalid");
+    $("#parentPhone").removeAttribute("aria-invalid");
+    refreshForm();
+  });
+  $("#apply").addEventListener("submit", function (e) {
+    e.preventDefault();
+  });
+  $("#waSend").addEventListener("click", function (e) {
+    var bad = [];
+    if (!val("learnerName")) {
+      bad.push("learnerName");
+    }
+    if (!val("parentPhone")) {
+      bad.push("parentPhone");
+    }
+    if (bad.length) {
+      e.preventDefault();
+      bad.forEach(function (id) {
+        $("#" + id).setAttribute("aria-invalid", "true");
+      });
+      $("#formErr").textContent =
+        "Please add the learner name and a parent phone number so the office can reply.";
+      $("#" + bad[0]).focus();
+    }
+  });
+  refreshForm();
+
+  var general = waLink(
+    "Hello Shalom Elite Junior School, I would like to ask about 2027 admissions.",
+  );
+  ["heroWa", "fab"].forEach(function (id) {
+    $("#" + id).href = general;
+  });
+  $("#feeWa").href = waLink(
+    "Hello Shalom Elite Junior School, please confirm the current termly fees and boarding availability for 2027.",
+  );
+
+  /* ---------- header, drawer ---------- */
+  var header = $("#header"),
+    menuBtn = $("#menuBtn"),
+    drawer = $("#drawer");
+
+  function onScroll() {
+    header.classList.toggle("scrolled", window.scrollY > 8);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  menuBtn.addEventListener("click", function () {
+    var open = menuBtn.getAttribute("aria-expanded") === "true";
+    menuBtn.setAttribute("aria-expanded", String(!open));
+    menuBtn.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+    drawer.hidden = open;
+  });
+  drawer.addEventListener("click", function (e) {
+    if (e.target.closest("a")) {
+      menuBtn.setAttribute("aria-expanded", "false");
+      drawer.hidden = true;
+    }
+  });
+  $("#yr").textContent = new Date().getFullYear();
+})();
+
+</script>
